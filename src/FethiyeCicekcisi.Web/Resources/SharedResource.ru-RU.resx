@@ -256,4 +256,9 @@
   <data name="Mesaj saatlerimiz: Haftaiçi 09:00–18:00"><value>Часы ответа: будни 09:00–18:00</value></data>
   <data name="Lütfen önce teslimat bölgesi seçin."><value>Пожалуйста, сначала выберите зону доставки.</value></data>
   <data name="Filtrele"><value>Фильтр</value></data>
+  <data name="Kapat"><value>Закрыть</value></data>
+  <data name="Hediyeleri Gör"><value>Смотреть подарки</value></data>
+  <data name="Daha Sonra"><value>Позже</value></data>
+  <data name="WhatsApp'tan Sipariş Ver"><value>Заказать в WhatsApp</value></data>
+  <data name="Not kartı hediyeli, Fethiye içi aynı gün okula teslim."><value>Открытка в подарок, доставка в школу в день заказа по Фетхие.</value></data>
 </root>

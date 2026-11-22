@@ -1,0 +1,85 @@
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> L
+@*
+    24 Kasım Öğretmenler Günü açılış pop-up'ı (yalnızca ana sayfada render edilir).
+    - Türkiye saatiyle 24 Kasım bitene kadar gösterilir, sonrasında sunucu hiç basmaz.
+    - Ziyaretçi bir kez kapatınca localStorage'a yazılır, bir daha açılmaz.
+    - Görseller: wwwroot/images/kampanya/ altında; geniş ekranda yatay, mobilde dikey versiyon.
+      Görsellerin içindeki yazılar Türkçe (Instagram kampanyasıyla aynı).
+*@
+@{
+    var campaignLastDay = new DateTime(2026, 11, 24);
+    var turkeyToday = DateTime.UtcNow.AddHours(3).Date;
+    if (turkeyToday > campaignLastDay) { return; }
+
+    var targetUrl = Url.Action("Occasion", "Product", new { slug = "ogretmenler-gunu" });
+    var whatsappUrl = "https://wa.me/905326319020?text=" +
+        Uri.EscapeDataString("Merhaba, Öğretmenler Günü buketleri için sipariş vermek istiyorum.");
+    var imageAlt = "Öğretmenler Günü buketleri: Mavi Kağıtta Beyaz Papatya, Kraft Kağıtta Beyaz Papatya, " +
+        "Karışık Kırçiçeği, Pembe Gerbera Karışık ve Karışık Renkli Buket. Gel Al 700 TL, Adrese Teslim 1.000 TL. " +
+        "WhatsApp Sipariş Hattı 0532 631 9020.";
+}
+
+<div class="tday-overlay" id="tdayPopup" role="dialog" aria-modal="true" aria-labelledby="tdayTitle" hidden>
+    <div class="tday-modal">
+        <button type="button" class="tday-close" data-tday-close aria-label="@L["Kapat"]">&times;</button>
+
+        <h2 class="visually-hidden" id="tdayTitle">@L["Öğretmenler Günü"]</h2>
+
+        <a href="@targetUrl" class="tday-image" data-tday-dismiss>
+            <picture>
+                <source media="(max-width: 767px)" srcset="~/images/kampanya/ogretmenler-gunu-buketler-mobil.jpg" width="1080" height="1350" />
+                <img src="~/images/kampanya/ogretmenler-gunu-buketler.jpg" width="1800" height="1030" alt="@imageAlt" />
+            </picture>
+        </a>
+
+        <div class="tday-footer">
+            <p class="tday-footer-text">@L["Not kartı hediyeli, Fethiye içi aynı gün okula teslim."]</p>
+            <div class="tday-actions">
+                <a href="@targetUrl" class="btn-kw-dark" data-tday-dismiss>@L["Hediyeleri Gör"]</a>
+                <a href="@whatsappUrl" class="tday-whatsapp" target="_blank" rel="noopener" data-tday-dismiss>
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i> @L["WhatsApp'tan Sipariş Ver"]
+                </a>
+                <button type="button" class="tday-later" data-tday-close>@L["Daha Sonra"]</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var KEY = 'yc_tday_2026_closed';
+        var popup = document.getElementById('tdayPopup');
+        if (!popup) return;
+        try { if (localStorage.getItem(KEY)) return; } catch (e) { }
+        // <main> animasyonlu (transform) olduğu için position:fixed onun içinde ekrana değil
+        // main'e göre konumlanıyor; pop-up'ı doğrudan body'ye taşıyoruz.
+        document.body.appendChild(popup);
+
+        var lastFocus = null;
+        function remember() { try { localStorage.setItem(KEY, '1'); } catch (e) { } }
+        function close() {
+            remember();
+            popup.classList.remove('is-open');
+            document.body.classList.remove('tday-lock');
+            document.removeEventListener('keydown', onKey);
+            setTimeout(function () { popup.hidden = true; }, 400);
+            if (lastFocus) lastFocus.focus();
+        }
+        function onKey(e) { if (e.key === 'Escape') close(); }
+
+        popup.addEventListener('click', function (e) {
+            if (e.target === popup || e.target.closest('[data-tday-close]')) close();
+            else if (e.target.closest('[data-tday-dismiss]')) remember();
+        });
+
+        setTimeout(function () {
+            lastFocus = document.activeElement;
+            popup.hidden = false;
+            document.body.classList.add('tday-lock');
+            requestAnimationFrame(function () { popup.classList.add('is-open'); });
+            popup.querySelector('.tday-close').focus({ preventScroll: true });
+            document.addEventListener('keydown', onKey);
+        }, 1000);
+    })();
+</script>

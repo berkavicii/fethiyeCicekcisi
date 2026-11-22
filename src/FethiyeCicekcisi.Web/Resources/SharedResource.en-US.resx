@@ -256,4 +256,9 @@
   <data name="Mesaj saatlerimiz: Haftaiçi 09:00–18:00"><value>Message hours: Weekdays 9:00 AM – 6:00 PM</value></data>
   <data name="Lütfen önce teslimat bölgesi seçin."><value>Please select a delivery zone first.</value></data>
   <data name="Filtrele"><value>Filter</value></data>
+  <data name="Kapat"><value>Close</value></data>
+  <data name="Hediyeleri Gör"><value>See the Gifts</value></data>
+  <data name="Daha Sonra"><value>Maybe Later</value></data>
+  <data name="WhatsApp'tan Sipariş Ver"><value>Order via WhatsApp</value></data>
+  <data name="Not kartı hediyeli, Fethiye içi aynı gün okula teslim."><value>Free note card, same-day delivery to schools in Fethiye.</value></data>
 </root>

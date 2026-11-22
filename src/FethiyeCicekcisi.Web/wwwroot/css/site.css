@@ -495,3 +495,35 @@ main{animation:pageEnter .6s var(--ease) both}
 .lang-tab-nav .nav-link{border-radius:999px;padding:.4rem 1rem;font-size:.82rem;font-weight:500;color:#495057;background:#f1f3f5;margin-right:.4rem;border:1px solid transparent;transition:all .15s}
 .lang-tab-nav .nav-link:hover{background:#e9ecef}
 .lang-tab-nav .nav-link.active{background:#212529;color:#fff}
+
+/* ---------- Öğretmenler Günü açılış pop-up'ı (_TeachersDayPopup.cshtml) ---------- */
+.tday-lock{overflow:hidden}
+.tday-overlay{position:fixed;inset:0;z-index:1060;background:rgba(34,51,43,.6);display:flex;align-items:center;justify-content:center;padding:1.25rem;opacity:0;transition:opacity .4s var(--ease)}
+.tday-overlay[hidden]{display:none}
+.tday-overlay.is-open{opacity:1}
+.tday-modal{position:relative;width:100%;max-width:min(980px,calc((100vh - 9rem) * 1.75));max-height:calc(100vh - 2.5rem);overflow-y:auto;background:var(--kw-white);border-radius:var(--radius-lg);box-shadow:var(--shadow-xl);transform:translateY(18px) scale(.98);transition:transform .5s var(--ease)}
+.tday-overlay.is-open .tday-modal{transform:none}
+.tday-close{position:absolute;top:.5rem;right:.6rem;z-index:2;width:2.2rem;height:2.2rem;display:flex;align-items:center;justify-content:center;background:rgba(255,253,249,.85);border:0;border-radius:50%;font-size:1.5rem;line-height:1;color:var(--kw-ink);cursor:pointer;transition:background var(--transition)}
+.tday-close:hover{background:var(--kw-white)}
+.tday-image{display:block}
+.tday-image img{display:block;width:100%;height:auto}
+.tday-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem 1.5rem;padding:1.1rem 1.6rem 1.25rem;border-top:1px solid var(--kw-hairline)}
+.tday-footer-text{margin:0;font-family:var(--font-display);font-style:italic;font-size:.98rem;color:var(--kw-sage)}
+.tday-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 1.25rem}
+.tday-actions .btn-kw-dark{padding:.85rem 1.6rem}
+.tday-whatsapp{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border:1px solid var(--kw-ink);border-radius:var(--radius-sm);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--kw-ink);transition:background var(--transition),color var(--transition)}
+.tday-whatsapp i{font-size:1rem}
+.tday-whatsapp:hover{background:var(--kw-ink);color:var(--kw-white)}
+.tday-later{background:none;border:0;border-bottom:1px solid var(--kw-border);padding:0 0 2px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--kw-gray);cursor:pointer;transition:color var(--transition),border-color var(--transition)}
+.tday-later:hover{color:var(--kw-ink);border-color:var(--kw-ink)}
+@media(max-width:767px){
+  .tday-overlay{align-items:flex-end;padding:0}
+  .tday-modal{max-width:none;max-height:94vh;border-radius:18px 18px 0 0;transform:translateY(100%)}
+  .tday-footer{flex-direction:column;align-items:stretch;text-align:center;padding:1rem 1.25rem 1.4rem}
+  .tday-actions{flex-direction:column;align-items:stretch;gap:.7rem}
+  .tday-actions .btn-kw-dark,.tday-whatsapp{width:100%;justify-content:center}
+  .tday-later{align-self:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .tday-overlay,.tday-modal{transition:none}
+}
