@@ -1,0 +1,93 @@
+@using Microsoft.Extensions.Localization
+@model FethiyeCicekcisi.Web.ViewModels.Order.CardPaymentViewModel
+@inject IStringLocalizer<SharedResource> L
+@{
+    ViewData["Title"] = L["Kartla Öde"];
+    var currentYear = DateTime.UtcNow.AddHours(3).Year;
+}
+
+<div class="container py-5" style="max-width:560px">
+    <p class="section-tag mb-2">@L["Son Adım"]</p>
+    <h1 class="section-title mb-2">@Html.Raw(L["Güvenli <em>ödeme</em>"])</h1>
+    <p class="text-muted mb-4" style="font-size:.88rem">
+        @L["Sipariş No"]: <strong>@Model.Order.OrderNumber</strong> &middot;
+        @L["Toplam"]: <strong>@Model.Order.TotalAmount.ToString("N2") ₺</strong>
+    </p>
+
+    @if (Model.IsTestEnvironment)
+    {
+        <div class="alert alert-warning" style="font-size:.85rem">
+            <strong>Test ortamı:</strong> Bu ödeme VakıfBank test sistemine gidiyor, gerçek para çekilmez.
+            Yalnızca bankanın test kartları çalışır.
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger" role="alert" style="font-size:.88rem">@Model.ErrorMessage</div>
+    }
+
+    <form asp-action="CardPayment" asp-route-orderNumber="@Model.Order.OrderNumber" method="post" autocomplete="on" id="cardForm" class="border rounded-3 p-4 bg-white">
+        <div class="mb-3">
+            <label for="CardHolderName" class="form-label fw-500" style="font-size:.82rem">@L["Kart Üzerindeki İsim"]</label>
+            <input id="CardHolderName" name="CardHolderName" value="@Model.CardHolderName" class="form-control form-control-kw"
+                   autocomplete="cc-name" maxlength="60" />
+        </div>
+        <div class="mb-3">
+            <label for="CardNumber" class="form-label fw-500" style="font-size:.82rem">@L["Kart Numarası"]</label>
+            <input id="CardNumber" name="CardNumber" class="form-control form-control-kw" inputmode="numeric"
+                   autocomplete="cc-number" maxlength="23" placeholder="0000 0000 0000 0000" required
+                   style="font-family:monospace;letter-spacing:.04em" />
+        </div>
+        <div class="row g-3 mb-4">
+            <div class="col-6">
+                <label for="ExpiryMonth" class="form-label fw-500" style="font-size:.82rem">@L["Son Kullanma Ayı"]</label>
+                <select id="ExpiryMonth" name="ExpiryMonth" class="form-select form-control-kw" autocomplete="cc-exp-month" required>
+                    <option value="">@L["Ay"]</option>
+                    @for (var m = 1; m <= 12; m++)
+                    {
+                        <option value="@m" selected="@(Model.ExpiryMonth == m)">@m.ToString("00")</option>
+                    }
+                </select>
+            </div>
+            <div class="col-6">
+                <label for="ExpiryYear" class="form-label fw-500" style="font-size:.82rem">@L["Son Kullanma Yılı"]</label>
+                <select id="ExpiryYear" name="ExpiryYear" class="form-select form-control-kw" autocomplete="cc-exp-year" required>
+                    <option value="">@L["Yıl"]</option>
+                    @for (var y = currentYear; y <= currentYear + 15; y++)
+                    {
+                        <option value="@y" selected="@(Model.ExpiryYear == y)">@y</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-kw-dark d-block w-100 border-0" id="payBtn">
+            @L["Ödemeyi Tamamla"] &middot; @Model.Order.TotalAmount.ToString("N2") ₺
+        </button>
+
+        <p class="text-muted mt-3 mb-1" style="font-size:.78rem">
+            <i class="bi bi-shield-lock me-1"></i>@L["Bir sonraki adımda bankanızın SMS doğrulama (3D Secure) ekranı açılacak."]
+        </p>
+        <p class="text-muted mb-0" style="font-size:.78rem">
+            <i class="bi bi-lock me-1"></i>@L["Kart bilgileriniz yalnızca VakıfBank'a iletilir, sitemizde saklanmaz."]
+        </p>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var input = document.getElementById('CardNumber');
+            input.addEventListener('input', function () {
+                var digits = input.value.replace(/\D/g, '').slice(0, 19);
+                input.value = digits.replace(/(.{4})/g, '$1 ').trim();
+            });
+            // Çift tıklamayla iki kez doğrulama başlatılmasın.
+            document.getElementById('cardForm').addEventListener('submit', function () {
+                var btn = document.getElementById('payBtn');
+                setTimeout(function () { btn.disabled = true; }, 0);
+            });
+        })();
+    </script>
+}

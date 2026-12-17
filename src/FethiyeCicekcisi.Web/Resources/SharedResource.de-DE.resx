@@ -92,7 +92,7 @@
   <data name="Fethiye içi"><value>Innerhalb Fethiyes</value></data>
   <data name="Taze Çiçek Garantisi"><value>Frischegarantie</value></data>
   <data name="Mevsiminde, günlük"><value>Saisonal, täglich</value></data>
-  <data name="PayTR ile %100"><value>100% über PayTR</value></data>
+  <data name="3D Secure ile %100"><value>100% über 3D Secure</value></data>
   <data name="Mesajınız bizden"><value>Grußkarte inklusive</value></data>
   <data name="Özel Gün"><value>Besonderer Anlass</value></data>
   <data name="tasarım"><value>Designs</value></data>
@@ -153,7 +153,7 @@
   <data name="Ön bilgilendirme koşullarını, {0} ve {1} okudum, kabul ediyorum."><value>Ich habe die Vorabinformationen, den {0} und die {1} gelesen und akzeptiere sie.</value></data>
   <data name="Mesafeli Satış Sözleşmesi'ni"><value>Fernabsatzvertrag</value></data>
   <data name="İptal, İade ve Değişim Politikası'nı"><value>Stornierungs-, Rückgabe- und Umtauschrichtlinie</value></data>
-  <data name="Güvenli ödeme PayTR ile sağlanmaktadır."><value>Sichere Zahlung wird über PayTR abgewickelt.</value></data>
+  <data name="Güvenli ödeme VakıfBank 3D Secure ile sağlanmaktadır."><value>Sichere Zahlung über VakıfBank 3D Secure.</value></data>
   <data name="Ücretsiz (Gel Al)"><value>Kostenlos (Abholung)</value></data>
   <data name="Kod kontrol edilemedi."><value>Code konnte nicht überprüft werden.</value></data>
   <data name="Ürün Kodu"><value>Produktcode</value></data>
@@ -261,4 +261,18 @@
   <data name="Daha Sonra"><value>Später</value></data>
   <data name="WhatsApp'tan Sipariş Ver"><value>Per WhatsApp bestellen</value></data>
   <data name="Not kartı hediyeli, Fethiye içi aynı gün okula teslim."><value>Mit gratis Grußkarte, Lieferung am selben Tag zur Schule in Fethiye.</value></data>
+  <data name="Kartla Öde"><value>Mit Karte bezahlen</value></data>
+  <data name="Güvenli &lt;em&gt;ödeme&lt;/em&gt;"><value>Sichere &lt;em&gt;Zahlung&lt;/em&gt;</value></data>
+  <data name="Kart Üzerindeki İsim"><value>Name auf der Karte</value></data>
+  <data name="Kart Numarası"><value>Kartennummer</value></data>
+  <data name="Son Kullanma Ayı"><value>Ablaufmonat</value></data>
+  <data name="Ay"><value>Monat</value></data>
+  <data name="Son Kullanma Yılı"><value>Ablaufjahr</value></data>
+  <data name="Yıl"><value>Jahr</value></data>
+  <data name="Ödemeyi Tamamla"><value>Zahlung abschließen</value></data>
+  <data name="Bir sonraki adımda bankanızın SMS doğrulama (3D Secure) ekranı açılacak."><value>Im nächsten Schritt öffnet sich die SMS-Verifizierung (3D Secure) Ihrer Bank.</value></data>
+  <data name="Kart bilgileriniz yalnızca VakıfBank'a iletilir, sitemizde saklanmaz."><value>Ihre Kartendaten werden nur an die VakıfBank übermittelt und nicht auf unserer Website gespeichert.</value></data>
+  <data name="Bankanıza yönlendiriliyorsunuz"><value>Sie werden zu Ihrer Bank weitergeleitet</value></data>
+  <data name="Lütfen bu sayfayı kapatmayın. Doğrulama sonrası sitemize geri döneceksiniz."><value>Bitte schließen Sie diese Seite nicht. Nach der Verifizierung kehren Sie auf unsere Website zurück.</value></data>
+  <data name="Devam Et"><value>Weiter</value></data>
 </root>

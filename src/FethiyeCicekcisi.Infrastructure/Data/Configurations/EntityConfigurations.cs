@@ -253,6 +253,9 @@ public class PaymentConfiguration : IEntityTypeConfiguration<Payment>
         builder.Property(p => p.PayTRMerchantOid).HasMaxLength(100);
         builder.Property(p => p.TransactionId).HasMaxLength(100);
         builder.Property(p => p.RawResponse).HasColumnType("text");
+        builder.Property(p => p.EnrollmentRequestId).HasMaxLength(64);
+        builder.Property(p => p.ReturnTokenHash).HasMaxLength(64);
+        builder.HasIndex(p => p.ReturnTokenHash);
 
         builder.HasOne(p => p.Order)
             .WithOne(o => o.Payment)

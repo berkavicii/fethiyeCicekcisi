@@ -350,4 +350,8 @@ public class PaymentRepository : Repository<Payment>, IPaymentRepository
         await _dbSet.Include(p => p.Order).ThenInclude(o => o.Items)
                     .ThenInclude(i => i.ProductVariant)
                     .FirstOrDefaultAsync(p => p.PayTRMerchantOid == merchantOid);
+
+    public async Task<Payment?> GetByReturnTokenHashAsync(string returnTokenHash) =>
+        await _dbSet.Include(p => p.Order)
+                    .FirstOrDefaultAsync(p => p.ReturnTokenHash == returnTokenHash);
 }

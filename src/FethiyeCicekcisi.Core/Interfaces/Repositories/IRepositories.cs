@@ -94,4 +94,5 @@ public interface IPaymentRepository : IRepository<Payment>
 {
     Task<Payment?> GetByOrderIdAsync(int orderId);
     Task<Payment?> GetByMerchantOidAsync(string merchantOid);
+    Task<Payment?> GetByReturnTokenHashAsync(string returnTokenHash);
 }

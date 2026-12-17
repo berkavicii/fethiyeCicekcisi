@@ -15,10 +15,14 @@ using Microsoft.AspNetCore.Localization;
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("tr-TR");
 CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("tr-TR");
 
+// VakıfBank 3D dönüş hash'i ISO-8859-9 (Türkçe) kodlamasıyla hesaplanır; .NET'te bu kod
+// sayfası ancak sağlayıcı kaydedilince kullanılabilir.
+System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Prod'da Nginx reverse proxy arkasında çalışır — bu olmadan uygulama her isteği
-// 127.0.0.1'den geliyormuş ve http (https değil) sanır; PayTR'ye giden müşteri IP'si
+// 127.0.0.1'den geliyormuş ve http (https değil) sanır; bankaya giden müşteri IP'si
 // yanlış olur, HTTPS yönlendirmesi bozulur. KnownProxies temizleniyor çünkü Kestrel
 // prod'da yalnızca localhost'u dinler, başlığı sahteleyebilecek dış erişim yoktur.
 builder.Services.Configure<ForwardedHeadersOptions>(o =>

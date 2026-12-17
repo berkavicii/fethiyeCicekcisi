@@ -9,6 +9,10 @@
         <i class="bi bi-x-circle-fill text-danger" style="font-size:4rem"></i>
     </div>
     <h2 class="section-title mb-2">@L["Ödeme Başarısız"]</h2>
+    @if (TempData["PaymentError"] is string paymentError)
+    {
+        <p class="mb-2" style="font-size:.95rem">@paymentError</p>
+    }
     <p class="text-muted mb-5">@L["Ödeme işleminiz tamamlanamadı. Lütfen tekrar deneyin veya farklı bir ödeme yöntemi kullanın."]</p>
 
     <div class="d-flex gap-3 justify-content-center">

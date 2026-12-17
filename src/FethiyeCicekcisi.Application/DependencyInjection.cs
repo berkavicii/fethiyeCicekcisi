@@ -18,7 +18,7 @@ public static class DependencyInjection
         services.AddScoped<OrderService>();
         AddImageStorage(services, configuration);
         services.AddScoped<ISlugService, SlugService>();
-        services.AddHttpClient<PayTRService>();
+        services.AddHttpClient<VakifBankPaymentService>();
 
         // No SMTP host configured yet (no provider set up) → log instead of send, so
         // registration/checkout keep working while a real provider gets wired in.

@@ -92,5 +92,27 @@ public class CheckoutViewModel
 public class OrderSummaryViewModel
 {
     public Core.Entities.Order Order { get; set; } = null!;
-    public string? PayTRIframeToken { get; set; }
+}
+
+/// <summary>Kart formu. Kart numarası sunucuda yalnızca bankaya iletilmek için kullanılır,
+/// hiçbir yere kaydedilmez ve hata durumunda forma geri basılmaz.</summary>
+public class CardPaymentViewModel
+{
+    public Core.Entities.Order Order { get; set; } = null!;
+    public bool IsTestEnvironment { get; set; }
+    public string? ErrorMessage { get; set; }
+
+    public string? CardHolderName { get; set; }
+    public string? CardNumber { get; set; }
+    public int ExpiryMonth { get; set; }
+    public int ExpiryYear { get; set; }
+}
+
+/// <summary>Kartı çıkaran bankanın 3D doğrulama ekranına otomatik POST edilen form.</summary>
+public class ThreeDRedirectViewModel
+{
+    public string AcsUrl { get; set; } = string.Empty;
+    public string PaReq { get; set; } = string.Empty;
+    public string Md { get; set; } = string.Empty;
+    public string? TermUrl { get; set; }
 }

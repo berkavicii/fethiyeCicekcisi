@@ -622,8 +622,15 @@ namespace FethiyeCicekcisi.Infrastructure.Data.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("numeric(18,2)");
 
+                    b.Property<int>("AttemptCount")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EnrollmentRequestId")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
 
                     b.Property<string>("FailReason")
                         .HasColumnType("text");
@@ -650,6 +657,13 @@ namespace FethiyeCicekcisi.Infrastructure.Data.Migrations
                     b.Property<string>("RawResponse")
                         .HasColumnType("text");
 
+                    b.Property<DateTime?>("ReturnTokenExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ReturnTokenHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
                     b.Property<int>("Status")
                         .HasColumnType("integer");
 
@@ -664,6 +678,8 @@ namespace FethiyeCicekcisi.Infrastructure.Data.Migrations
 
                     b.HasIndex("OrderId")
                         .IsUnique();
+
+                    b.HasIndex("ReturnTokenHash");
 
                     b.ToTable("Payments");
                 });
